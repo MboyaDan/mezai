@@ -15,7 +15,7 @@ Day-to-day operation of the staging deployment described in `docs/deployment.md`
    ```
 
    Migrations are written so the previous API version keeps working on the new schema (add, then use, then remove in a later stage).
-4. Check `https://mezai-api-staging.onrender.com/readyz` and the site's home page.
+4. Check `https://mezai-api-staging-mztx.onrender.com/readyz` and the site's home page.
 
 ## Rolling back
 

@@ -8,10 +8,12 @@ Stage 19a. Follow the steps in order; each ends with a check. Dashboards change 
 |---|---|---|---|
 | Database (PostgreSQL 17) | Supabase, region Central EU (Frankfurt) | Free | session pooler, port 5432 |
 | File storage (S3 protocol) | Supabase Storage, same project | Free (1 GB) | `https://<ref>.storage.supabase.co/storage/v1/s3` |
-| Go API (Docker) | Render, region Frankfurt | Free | `https://mezai-api-staging.onrender.com` |
+| Go API (Docker) | Render, region Frankfurt | Free | `https://mezai-api-staging-mztx.onrender.com` |
 | Website and portals (Next.js) | Vercel | Hobby | `https://mezai.vercel.app` |
 | Outgoing email (SMTP) | Brevo | Free (300 a day) | `smtp-relay.brevo.com:2525` |
 | Uptime ping | UptimeRobot | Free | pings `/healthz` every 5 minutes |
+
+The `-mztx` ending is Render's: the API was recreated in a second Render account on 2026-11-30 after the first ran out of free hours, and the plain name stays taken by the old, suspended service. Moving again: copy every environment value (keep `IDENTITY_HMAC_KEY` and `PROXY_SHARED_SECRET` unchanged), create a Blueprint from the repo, enter the values, then set `API_ORIGIN` on Vercel to the new address, redeploy the site, and move the uptime ping. Keep the API the only free service in its Render workspace: one always-on service uses about 744 of the 750 free hours a month.
 
 The browser only talks to Vercel. Vercel forwards `/api/*` to Render. Render is the only thing that talks to the database and storage. Why these choices: D-152 to D-154 in `docs/DECISIONS.md`.
 
@@ -145,7 +147,7 @@ Render reads `render.yaml` from `main`, so the Stage 19a PR must be merged first
 
 5. Click **Apply**. The first Docker build takes 3 to 6 minutes. Watch **Logs**: the last lines should be JSON with `"msg":"api listening"` and `"env":"staging"`, and no `config` errors.
 
-**Check:** open `https://mezai-api-staging.onrender.com/healthz` (should answer ok) and `/readyz` (ok means it reached the database **and** the bucket). If Render gave the service another address (it adds a suffix when the name is taken), use that address everywhere below.
+**Check:** open `https://mezai-api-staging-mztx.onrender.com/healthz` (should answer ok) and `/readyz` (ok means it reached the database **and** the bucket). If Render gave the service another address (it adds a suffix when the name is taken), use that address everywhere below.
 
 If `/readyz` fails, its answer and the log name the check that failed: `database` means the `DATABASE_URL` (password, pooler host, the `?sslmode=require` part); `storage` means the S3 values.
 
@@ -162,7 +164,7 @@ If `/readyz` fails, its answer and the log name the check that failed: `database
 
      | Name | Value |
      |---|---|
-     | `API_ORIGIN` | `https://mezai-api-staging.onrender.com` (no slash at the end) |
+     | `API_ORIGIN` | `https://mezai-api-staging-mztx.onrender.com` (no slash at the end) |
      | `SITE_URL` | `https://mezai.vercel.app` |
      | `PROXY_SHARED_SECRET` | the same value as on Render |
 
@@ -184,7 +186,7 @@ If `/readyz` fails, its answer and the log name the check that failed: `database
 A free Render service sleeps after 15 minutes without traffic; then the job runner (emails, nightly quality jobs) stops and the first visitor waits up to a minute. A ping keeps it awake (one service fits in Render's 750 free hours a month) and also stops Supabase pausing the project after a week without use.
 
 1. Go to **uptimerobot.com**, sign up (free).
-2. **New monitor** → type **HTTP(s)** → name `MezAI staging API` → URL `https://mezai-api-staging.onrender.com/healthz` → interval **5 minutes** → alert contact: your email → **Create monitor**.
+2. **New monitor** → type **HTTP(s)** → name `MezAI staging API` → URL `https://mezai-api-staging-mztx.onrender.com/healthz` → interval **5 minutes** → alert contact: your email → **Create monitor**.
 3. Optional second monitor for `https://mezai.vercel.app/`.
 
 ## Step 9. Smoke test (then tell me the results)

@@ -14,25 +14,45 @@ export function dbUrl(): string {
   return url;
 }
 
-/** Runs SQL and returns the rows as tab-separated lines. */
+/**
+ * Runs SQL and returns the rows as tab-separated lines. The database URL
+ * holds the password, so it reaches the container as an environment
+ * variable (`-e DEMO_DB_URL` copies it from this process), never as an
+ * argument, and a failure reports psql's own message, never the command.
+ */
 export function sql(query: string, vars: Record<string, string> = {}): string[] {
+  const psqlArgs = ["-q", "-At", "-F", "\t", "-v", "ON_ERROR_STOP=1"];
+  for (const [k, v] of Object.entries(vars)) psqlArgs.push("-v", `${k}=${v}`);
   const args = [
     "run",
     "--rm",
     "-i",
+    "-e",
+    "DEMO_DB_URL",
     image,
+    "sh",
+    "-c",
+    'exec psql "$DEMO_DB_URL" "$@"',
     "psql",
-    dbUrl(),
-    "-q",
-    "-At",
-    "-F",
-    "\t",
-    "-v",
-    "ON_ERROR_STOP=1",
+    ...psqlArgs,
   ];
-  for (const [k, v] of Object.entries(vars)) args.push("-v", `${k}=${v}`);
-  const out = execFileSync("docker", args, { input: query, encoding: "utf8" });
-  return out.split("\n").filter((l) => l !== "");
+  try {
+    const out = execFileSync("docker", args, {
+      input: query,
+      encoding: "utf8",
+      env: { ...process.env, DEMO_DB_URL: dbUrl() },
+      stdio: ["pipe", "pipe", "pipe"],
+    });
+    return out.split("\n").filter((l) => l !== "");
+  } catch (e) {
+    const stderr = String((e as { stderr?: unknown }).stderr ?? "").trim();
+    throw new Error(`demo database step failed: ${redact(stderr) || "docker or psql exited with an error"}`);
+  }
+}
+
+/** Removes any password from postgres URLs in a message. */
+export function redact(msg: string): string {
+  return msg.replace(/(postgres(?:ql)?:\/\/[^:/@\s]+):[^@\s]+@/g, "$1:***@");
 }
 
 /**
