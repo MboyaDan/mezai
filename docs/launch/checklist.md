@@ -6,7 +6,7 @@ What must happen before the first real client data and the first real contributo
 
 | Gate | What | Status | Who |
 |---|---|---|---|
-| DG-05 | Advocate approves the privacy notice (0.5 once #83 merges) and contributor terms (0.4); then set `approved: true` in `frontend/content/legal-index.ts` | **Open**: blocks real contributors | Dan and the advocate |
+| DG-05 | Advocate approves the privacy notice (0.5), contributor terms (0.5), code of conduct (0.1) and contributor non-disclosure agreement (0.1), each with its open points on its page; then set `approved: true` in `frontend/content/legal-index.ts` | **Open**: blocks real contributors | Dan and the advocate |
 | DG-02 | B2C-enabled shortcode and Daraja production credentials | Open: pilot pays through the M-Pesa bulk file instead | Dan, Safaricom |
 | DG-01 | Public domain | Open: the site runs on `mezai.vercel.app` | Dan |
 | DG-06 | SMS | Open: email only | Dan |
