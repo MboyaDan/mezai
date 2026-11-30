@@ -28,6 +28,14 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Health"
+    head:
+      operationId: headHealth
+      security: []
+      summary: Liveness for uptime monitors that check with HEAD. Same status as GET, no body.
+      tags: [system]
+      responses:
+        "200":
+          description: Up
   /readyz:
     get:
       operationId: getReadiness
@@ -41,6 +49,16 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Readiness"
+        "503":
+          description: At least one dependency is unavailable
+    head:
+      operationId: headReadiness
+      security: []
+      summary: Readiness for uptime monitors that check with HEAD. Same status as GET, no body.
+      tags: [system]
+      responses:
+        "200":
+          description: Ready
         "503":
           description: At least one dependency is unavailable
           content:

@@ -40,6 +40,20 @@ func TestHealthz(t *testing.T) {
 	}
 }
 
+// Uptime monitors check with HEAD by default; a 405 reads as "down".
+func TestHealthHead(t *testing.T) {
+	ok := Deps{Checks: map[string]Checker{"database": fakeCheck{}}}
+	for _, path := range []string{"/healthz", "/readyz"} {
+		if w := do(t, ok, http.MethodHead, path, nil); w.Code != http.StatusOK {
+			t.Fatalf("HEAD %s: got %d", path, w.Code)
+		}
+	}
+	bad := Deps{Checks: map[string]Checker{"database": fakeCheck{errors.New("down")}}}
+	if w := do(t, bad, http.MethodHead, "/readyz", nil); w.Code != http.StatusServiceUnavailable {
+		t.Fatalf("HEAD /readyz failing: got %d", w.Code)
+	}
+}
+
 func TestReadyz(t *testing.T) {
 	ok := Deps{Checks: map[string]Checker{"database": fakeCheck{}, "storage": fakeCheck{}}}
 	if w := do(t, ok, http.MethodGet, "/readyz", nil); w.Code != http.StatusOK {

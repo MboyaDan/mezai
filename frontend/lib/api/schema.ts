@@ -17,7 +17,8 @@ export interface paths {
     post?: never;
     delete?: never;
     options?: never;
-    head?: never;
+    /** Liveness for uptime monitors that check with HEAD. Same status as GET, no body. */
+    head: operations["headHealth"];
     patch?: never;
     trace?: never;
   };
@@ -34,7 +35,8 @@ export interface paths {
     post?: never;
     delete?: never;
     options?: never;
-    head?: never;
+    /** Readiness for uptime monitors that check with HEAD. Same status as GET, no body. */
+    head: operations["headReadiness"];
     patch?: never;
     trace?: never;
   };
@@ -4308,6 +4310,24 @@ export interface operations {
       };
     };
   };
+  headHealth: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Up */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
   getReadiness: {
     parameters: {
       query?: never;
@@ -4325,6 +4345,31 @@ export interface operations {
         content: {
           "application/json": components["schemas"]["Readiness"];
         };
+      };
+      /** @description At least one dependency is unavailable */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  headReadiness: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Ready */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description At least one dependency is unavailable */
       503: {

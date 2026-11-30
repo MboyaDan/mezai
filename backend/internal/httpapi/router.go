@@ -96,8 +96,12 @@ func NewRouterWithRules(d Deps) (*gin.Engine, []RouteRule) {
 	useProxyClientIP(r, d.ProxySecret) // first, so logs and limits see the visitor
 	r.Use(RequestID(), AccessLog(d.Log), Recover(d.Log), SecurityHeaders(d.HSTS), BodyLimit())
 
+	// HEAD too: uptime monitors such as UptimeRobot check with HEAD by default.
+	ready := readyz(d.Log, d.Checks)
 	r.GET("/healthz", healthz)
-	r.GET("/readyz", readyz(d.Log, d.Checks))
+	r.HEAD("/healthz", healthz)
+	r.GET("/readyz", ready)
+	r.HEAD("/readyz", ready)
 
 	var rules []RouteRule
 	if d.Auth != nil {
