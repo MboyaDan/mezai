@@ -27,7 +27,8 @@ const publicRoutes = [
   "/legal/privacy",
   "/legal/terms",
   "/legal/contributor-terms",
-  "/legal/acceptable-use",
+  "/legal/code-of-conduct",
+  "/legal/contributor-nda",
   "/legal/cookies",
   "/login",
   "/join",
@@ -163,7 +164,8 @@ async function acceptCurrentDocuments(request: APIRequestContext, csrf: string) 
     privacy_notice: "privacy",
     terms_of_use: "terms",
     contributor_terms: "contributor-terms",
-    acceptable_use: "acceptable-use",
+    code_of_conduct: "code-of-conduct",
+    contributor_nda: "contributor-nda",
   };
   const consents = Object.fromEntries(
     keys.map((k) => [k, legalIndex.find((d) => d.slug === slug[k])!.version]),

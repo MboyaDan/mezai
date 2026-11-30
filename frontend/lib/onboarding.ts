@@ -24,13 +24,16 @@ export function safeNext(next: string | null | undefined, kind: Kind): string {
 export const requiredConsents = [
   { key: "privacy_notice", slug: "privacy" },
   { key: "contributor_terms", slug: "contributor-terms" },
+  { key: "code_of_conduct", slug: "code-of-conduct" },
+  { key: "contributor_nda", slug: "contributor-nda" },
 ] as const;
 
 const keyToSlug: Record<string, string> = {
   privacy_notice: "privacy",
   terms_of_use: "terms",
   contributor_terms: "contributor-terms",
-  acceptable_use: "acceptable-use",
+  code_of_conduct: "code-of-conduct",
+  contributor_nda: "contributor-nda",
 };
 
 export function legalFor(key: string) {

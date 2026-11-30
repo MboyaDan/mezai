@@ -126,7 +126,7 @@ export interface paths {
     };
     /**
      * Leave for Google to sign in or sign up as a contributor (Stage 29, D-171).
-     * @description A browser navigation, not a fetch. Sets the `mezai_google_state` cookie (10 minutes, path `/api/v1/auth/google`) and redirects to Google with PKCE (S256), a nonce and the state. For sign-up the accepted versions of `privacy_notice` and `contributor_terms` must be the current ones. Errors redirect to `/login` or `/join` with `?error=` `google_off`, `consent_required` or `google_failed`. Shares the per-IP sign-in limit.
+     * @description A browser navigation, not a fetch. Sets the `mezai_google_state` cookie (10 minutes, path `/api/v1/auth/google`) and redirects to Google with PKCE (S256), a nonce and the state. For sign-up the accepted versions of `privacy_notice`, `contributor_terms`, `code_of_conduct` and `contributor_nda` must be the current ones. Errors redirect to `/login` or `/join` with `?error=` `google_off`, `consent_required` or `google_failed`. Shares the per-IP sign-in limit.
      */
     get: operations["googleStart"];
     put?: never;
@@ -4525,6 +4525,8 @@ export interface operations {
         intent: "signin" | "signup";
         privacy_notice?: string;
         contributor_terms?: string;
+        code_of_conduct?: string;
+        contributor_nda?: string;
       };
       header?: never;
       path?: never;
@@ -5400,7 +5402,7 @@ export interface operations {
           email: string;
           display_name: string;
           password: string;
-          /** @description Document key → accepted version. Must hold the current version of `privacy_notice` and `contributor_terms`. */
+          /** @description Document key → accepted version. Must hold the current version of `privacy_notice`, `contributor_terms`, `code_of_conduct` and `contributor_nda`. */
           consents: {
             [key: string]: string;
           };

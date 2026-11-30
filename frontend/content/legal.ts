@@ -231,7 +231,7 @@ export const legalDocs: LegalDoc[] = [
       {
         heading: "Confidentiality",
         body: [
-          "Task content belongs to our clients and is confidential. Do not copy, screenshot, download, share or paste it anywhere outside the platform, including into AI chatbots or translation tools, during or after your work. This obligation continues after you stop contributing.",
+          "Task content belongs to our clients and is confidential. Do not copy, screenshot, download, share or paste it anywhere outside the platform, including into AI chatbots or translation tools, during or after your work. The contributor non-disclosure agreement, which you accept separately, sets out exactly what is confidential and what you must do. It continues after you stop contributing.",
         ],
       },
       {
@@ -243,7 +243,7 @@ export const legalDocs: LegalDoc[] = [
       {
         heading: "Ending",
         body: [
-          "You can stop at any time and ask us to close your account; approved earnings are still paid. We can pause or remove an account for breaking these terms or the acceptable use policy, and we tell you why.",
+          "You can stop at any time and ask us to close your account; approved earnings are still paid. We can pause or remove an account for breaking these terms, the code of conduct or the non-disclosure agreement, and we tell you why.",
         ],
       },
     ],
@@ -252,52 +252,195 @@ export const legalDocs: LegalDoc[] = [
       "Confirm the transfer of rights in submitted work and the confidentiality wording.",
       "Payout schedule and minimum payout amount, once Stage 14 sets them.",
       "Whether contributors outside Kenya can join, and what changes for them.",
-      "New in this draft: the screening steps (D-100).",
+      "Added in 0.5: the code of conduct replaces the acceptable use policy, and confidentiality is set out in a separate non-disclosure agreement; both are accepted separately (D-173).",
+      "Added in 0.3: the screening steps (D-100).",
       "Added in 0.4: the name check on each direct M-Pesa payment (D-139).",
       "Added in 0.2: the one-account rule and the M-Pesa name check (D-078).",
     ],
   },
   {
-    ...legalMeta("acceptable-use"),
-    summary: "What contributors must and must not do on the platform. It is part of the contributor terms.",
+    ...legalMeta("code-of-conduct"),
+    summary: `How everyone who works on ${brand.name} tasks is expected to behave, and what you can expect from us. It is part of the contributor terms and replaces the acceptable use policy.`,
     sections: [
       {
-        heading: "Do",
+        heading: "Why this code exists",
+        body: [
+          `Our clients rely on the data you help create, and other contributors rely on each other to be fair. This code sets out how we work together. It applies to everyone who does task work on ${brand.name}, from the moment you apply until you stop contributing, and it is part of the contributor terms.`,
+        ],
+      },
+      {
+        heading: "Honest work",
         body: [
           {
             list: [
-              "Answer honestly, from your own judgement, following the instructions.",
-              "Take breaks. Skip tasks you cannot do well and say why.",
-              "Report content that is harmful, illegal or should not be in the dataset.",
-              "Write feedback and rationales that are clear and respectful.",
+              "Answer from your own judgement and follow each project's instructions and rubric.",
+              "Do the work yourself. Hold one account only, do not share it, and do not let anyone else work on your tasks.",
+              "Do not use AI tools, scripts or other automation to produce answers, unless the project instructions allow it.",
+              "Do not submit random, rushed or copied answers to earn faster.",
+              "Do not try to find or guess the gold questions, and do not agree answers with other contributors.",
+              "If you cannot do a task well, skip it and say why.",
             ],
           },
         ],
       },
       {
-        heading: "Do not",
+        heading: "Respect for people",
         body: [
           {
             list: [
-              "Share your account, hold more than one account, or let someone else work on your tasks.",
-              "Copy, screenshot, download or share task content, or paste it into other tools or AI chatbots.",
-              "Use AI tools or scripts to produce answers, unless the project instructions allow it.",
-              "Try to find or guess gold questions, or coordinate answers with other contributors.",
-              "Try to see items not assigned to you, or get around the platform's limits and security.",
-              "Submit random or copied answers to earn faster.",
+              "Treat other contributors, reviewers and our staff with respect, including in rationales, feedback and messages.",
+              "No harassment, threats, insults or discrimination, including on the grounds of ethnicity, tribe, religion, gender, disability, age or where someone is from.",
+              "Do not add offensive or irrelevant material to your answers. Where a task asks you to judge harmful content, describe it only as much as the task needs.",
+              "Do not contact our clients about their projects. Questions about a project come to us.",
             ],
           },
         ],
       },
       {
-        heading: "What happens if the policy is broken",
+        heading: "Fairness and conflicts of interest",
         body: [
-          "Depending on how serious it is, we may reject the affected work, pause the account or remove it. We tell you the reason. Paid work that breaks this policy can be reversed with a visible correction in your ledger.",
+          "If a task involves a person or organisation you have a personal or business link with, so that you might not be able to judge it fairly, skip it and give that as the reason.",
+          "Do not offer or accept money, gifts or favours to influence a review, a score, an approval or a payment.",
+        ],
+      },
+      {
+        heading: "Keeping the platform and its content safe",
+        body: [
+          {
+            list: [
+              "Keep task content confidential, as the non-disclosure agreement sets out.",
+              "Do not try to see items that are not assigned to you, or to get around the platform's limits or security.",
+              "Keep your password to yourself. If you think someone else has used your account, change your password and tell us straight away.",
+            ],
+          },
+        ],
+      },
+      {
+        heading: "Your wellbeing",
+        body: [
+          "Take breaks. Some projects involve content that can be upsetting. You never have to complete a task you find distressing: skip it, and report content that is harmful, illegal or should not be in the dataset. Skipping for these reasons never counts against you.",
+        ],
+      },
+      {
+        heading: "What you can expect from us",
+        body: [
+          {
+            list: [
+              "Clear instructions and a stated rate before you start a project.",
+              "A reason you can read whenever work is rejected, an account is paused or removed, or pay is corrected.",
+              "Respectful feedback from reviewers and staff.",
+              "A person to review a pause if you ask for one.",
+            ],
+          },
+        ],
+      },
+      {
+        heading: "Raising a concern",
+        body: [
+          "If you see something that breaks this code, or you are treated in a way it does not allow, write to us through the contact form on this site and say it is a contributor concern. We look into every concern, and we do not penalise anyone for raising one in good faith.",
+        ],
+      },
+      {
+        heading: "If the code is broken",
+        body: [
+          "Depending on how serious it is, we may reject the affected work, pause the account or remove it, and we tell you the reason. Paid work that breaks this code can be reversed with a visible correction in your ledger. You can reply with your side through the contact form, and a member of our team, not an automatic rule, looks at it.",
         ],
       },
     ],
     openPoints: [
-      "Confirm that reversing pay for work that breaks the policy is lawful and how it is notified.",
+      "Replaces the acceptable use policy 0.1 (D-173); every rule from it is kept here.",
+      "Confirm that reversing pay for work that breaks the code is lawful and how it is notified.",
+      "Confirm the protected grounds listed under respect for people against Kenyan law.",
+      "Whether a fixed time limit is needed for replying to a removal, and who reviews it.",
+    ],
+  },
+  {
+    ...legalMeta("contributor-nda"),
+    summary: `What you must keep confidential while and after you work on ${brand.name}, agreed between you and ${entity}. It is part of the contributor terms and is accepted separately.`,
+    sections: [
+      {
+        heading: "Who this agreement is between",
+        body: [
+          `This agreement is between ${entity} ("we") and you, as a contributor on ${brand.name}. It protects information you see because you work on our tasks, including information that belongs to our clients. You accept it when you tick the box for it; we record the version you accepted and when.`,
+        ],
+      },
+      {
+        heading: "What is confidential",
+        body: [
+          {
+            list: [
+              "Task content: the text, audio, images and files in each task, and your view of them.",
+              "Project material: instructions, rubrics, guidelines, examples and the answers to gold questions.",
+              "Who our clients are and what their projects are about, unless they have made it public.",
+              "Anything about another person that appears in a task.",
+              "Information about the platform that is not public, such as how review and scoring work behind the scenes and other people's scores.",
+            ],
+          },
+        ],
+      },
+      {
+        heading: "What is not confidential",
+        body: [
+          {
+            list: [
+              "Information that is already public, unless it became public because someone broke this agreement.",
+              "Information you already had, lawfully, before you saw it on the platform.",
+              "Information you receive lawfully from someone who is free to share it.",
+              `Your general skills and experience. You may also say that you work as a contributor on ${brand.name}.`,
+            ],
+          },
+        ],
+      },
+      {
+        heading: "What you agree to do",
+        body: [
+          {
+            list: [
+              "Use confidential information only to do the tasks assigned to you, on the platform.",
+              "Do not copy, download, print, screenshot, record or photograph it.",
+              "Do not paste it into any other tool or website, including AI chatbots, translation tools and search engines.",
+              "Do not discuss particular tasks, projects or clients with anyone, including other contributors, in person, in group chats or on social media.",
+              "Work where other people cannot see your screen or hear audio tasks.",
+              "Do not try to find out who a person in a task is, or contact them.",
+            ],
+          },
+        ],
+      },
+      {
+        heading: "If the law requires you to disclose",
+        body: [
+          "If a court or authority lawfully requires you to disclose confidential information, tell us first if the law allows it, and disclose only what is required.",
+        ],
+      },
+      {
+        heading: "If something goes wrong",
+        body: [
+          "Tell us straight away through the contact form if confidential information is disclosed, even by mistake, or if you lose a device that is signed in to the platform. Telling us quickly lets us limit the harm.",
+        ],
+      },
+      {
+        heading: "How long it lasts",
+        body: [
+          "This agreement starts when you accept it and continues after you stop contributing, for as long as the information stays confidential. When you stop, delete anything you hold that contains confidential information. Under the contributor terms you should not hold any.",
+        ],
+      },
+      {
+        heading: "If the agreement is broken",
+        body: [
+          "We may reject the affected work, pause or remove your account and reverse pay for that work, as the contributor terms and the code of conduct allow, and we tell you the reason. A serious breach can also cause loss to us or our clients, and we or they may take legal action.",
+        ],
+      },
+      {
+        heading: "Law",
+        body: ["This agreement is governed by the laws of Kenya, and Kenyan courts have jurisdiction."],
+      },
+    ],
+    openPoints: [
+      "New (D-173): the confidentiality clause in the contributor terms, expanded into its own agreement.",
+      "How long the duty lasts: as long as the information stays confidential, or a fixed period after the contributor stops.",
+      "Whether clients should be able to enforce it directly, and whether a client's own NDA ever replaces it for a project.",
+      "Confirm that ticking a box on the platform is a valid way to accept this agreement.",
+      "Confirm the wording on remedies for a serious breach.",
     ],
   },
   {

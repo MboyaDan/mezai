@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { ApiError } from "@/lib/api/client";
 import {
   consentPayload,
+  legalFor,
+  requiredConsents,
   currentStep,
   errorMessage,
   isComplete,
@@ -50,6 +52,18 @@ describe("consentPayload", () => {
       privacy_notice: privacy.version,
       contributor_terms: terms.version,
     });
+  });
+});
+
+describe("requiredConsents (D-173)", () => {
+  it("covers the code of conduct and the NDA, each with its own page", () => {
+    expect(requiredConsents.map((c) => c.key)).toEqual([
+      "privacy_notice",
+      "contributor_terms",
+      "code_of_conduct",
+      "contributor_nda",
+    ]);
+    for (const c of requiredConsents) expect(legalFor(c.key).slug).toBe(c.slug);
   });
 });
 

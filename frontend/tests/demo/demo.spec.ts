@@ -281,6 +281,8 @@ test("3. A new contributor signs up, qualifies and is approved", async ({ page }
   await page.getByLabel("Password").fill(j.password);
   await page.getByLabel(/accept the privacy notice/i).check();
   await page.getByLabel(/accept the contributor terms/i).check();
+  await page.getByLabel(/accept the code of conduct/i).check();
+  await page.getByLabel(/accept the non-disclosure agreement/i).check();
   await shot(page, "3-join");
   await page.getByRole("button", { name: "Create account" }).click();
   await expect(page.getByRole("heading", { name: "Check your email" })).toBeVisible({ timeout: 60_000 });

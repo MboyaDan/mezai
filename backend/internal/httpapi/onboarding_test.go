@@ -59,9 +59,14 @@ type testResp struct {
 	RetakeAfter  *string `json:"retake_after"`
 }
 
-var currentConsents = map[string]string{
-	legal.PrivacyNotice: legal.Current[legal.PrivacyNotice], legal.ContributorTerms: legal.Current[legal.ContributorTerms],
-}
+// currentConsents accepts every required document at its current version.
+var currentConsents = func() map[string]string {
+	m := map[string]string{}
+	for _, d := range legal.ContributorRequired {
+		m[d] = legal.Current[d]
+	}
+	return m
+}()
 
 const newEmail = "new.contributor@sample.invalid"
 
@@ -168,11 +173,25 @@ func TestContributorOnboarding(t *testing.T) {
 	if w, _ := e.login(newEmail, pw); errorCode(w) != "email_not_verified" {
 		t.Fatalf("login before verification: %d %s", w.Code, w.Body)
 	}
-	if n := e.count(`SELECT count(*) FROM consents c JOIN users u ON u.id = c.user_id
-		WHERE u.email = $1 AND c.version = CASE c.document WHEN 'privacy_notice' THEN $2 ELSE $3 END AND c.accepted_at IS NOT NULL
-		  AND c.document IN ('privacy_notice', 'contributor_terms')`, newEmail,
-		legal.Current[legal.PrivacyNotice], legal.Current[legal.ContributorTerms]); n != 2 {
-		t.Fatalf("consent rows with version and time: %d", n)
+	// One row per required document, each with its current version and a time (D-173).
+	for _, d := range legal.ContributorRequired {
+		if n := e.count(`SELECT count(*) FROM consents c JOIN users u ON u.id = c.user_id
+			WHERE u.email = $1 AND c.document = $2 AND c.version = $3 AND c.accepted_at IS NOT NULL`,
+			newEmail, d, legal.Current[d]); n != 1 {
+			t.Fatalf("consent row for %s: %d", d, n)
+		}
+	}
+	// Missing either new document is refused like a missing privacy notice.
+	partial := map[string]string{}
+	for k, v := range currentConsents {
+		if k != legal.ContributorNDA {
+			partial[k] = v
+		}
+	}
+	if w := e.do(http.MethodPost, "/v1/contributors/signup", map[string]any{
+		"email": "no.nda@sample.invalid", "display_name": "Sample Applicant", "password": pw, "consents": partial,
+	}, nil, nil); errorCode(w) != "consent_required" {
+		t.Fatalf("sign-up without the NDA: %d %s", w.Code, w.Body)
 	}
 	if w := e.do(http.MethodPost, "/v1/auth/verify-email", map[string]string{"token": e.lastLink(newEmail)}, nil, nil); w.Code != http.StatusNoContent {
 		t.Fatalf("verify: %d %s", w.Code, w.Body)
@@ -185,7 +204,7 @@ func TestContributorOnboarding(t *testing.T) {
 	var p profileResp
 	w = e.do(http.MethodGet, "/v1/me/contributor", nil, s, nil)
 	decode(t, w, &p)
-	if p.Status != "applied" || len(p.Missing) == 0 || len(p.ConsentRequired) != 0 || len(p.Consents) != 2 || !strings.HasPrefix(p.PublicCode, "C-") {
+	if p.Status != "applied" || len(p.Missing) == 0 || len(p.ConsentRequired) != 0 || len(p.Consents) != len(legal.ContributorRequired) || !strings.HasPrefix(p.PublicCode, "C-") {
 		t.Fatalf("new profile: %s", w.Body)
 	}
 
@@ -514,10 +533,14 @@ func TestConsentAcceptance(t *testing.T) {
 	if w := e.do(http.MethodPost, "/v1/me/contributor/consents", map[string]any{"consents": map[string]string{"cookies": "0.1"}}, s, nil); w.Code != http.StatusUnprocessableEntity {
 		t.Fatalf("unknown document: %d %s", w.Code, w.Body)
 	}
-	if w := e.do(http.MethodPost, "/v1/me/contributor/consents", map[string]any{"consents": map[string]string{"acceptable_use": "0.1"}}, s, nil); w.Code != http.StatusOK {
+	// The acceptable use policy was replaced by the code of conduct (D-173).
+	if w := e.do(http.MethodPost, "/v1/me/contributor/consents", map[string]any{"consents": map[string]string{"acceptable_use": "0.1"}}, s, nil); w.Code != http.StatusUnprocessableEntity {
+		t.Fatalf("retired document: %d %s", w.Code, w.Body)
+	}
+	if w := e.do(http.MethodPost, "/v1/me/contributor/consents", map[string]any{"consents": map[string]string{legal.CodeOfConduct: legal.Current[legal.CodeOfConduct]}}, s, nil); w.Code != http.StatusOK {
 		t.Fatalf("accept: %d %s", w.Code, w.Body)
 	}
-	if n := e.count(`SELECT count(*) FROM consents c JOIN users u ON u.id = c.user_id WHERE u.email = $1`, newEmail); n != 3 {
+	if n := e.count(`SELECT count(*) FROM consents c JOIN users u ON u.id = c.user_id WHERE u.email = $1`, newEmail); n != len(legal.ContributorRequired)+1 {
 		t.Fatalf("consent rows: %d", n)
 	}
 	// Staff hold profile.manage through Super Admin but have no contributor profile.

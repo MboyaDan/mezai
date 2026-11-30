@@ -10,7 +10,8 @@ const goKeys: Record<string, string> = {
   PrivacyNotice: "privacy",
   TermsOfUse: "terms",
   ContributorTerms: "contributor-terms",
-  AcceptableUse: "acceptable-use",
+  CodeOfConduct: "code-of-conduct",
+  ContributorNDA: "contributor-nda",
 };
 
 describe("legal versions", () => {
@@ -22,6 +23,16 @@ describe("legal versions", () => {
       expect(slug, `unknown Go key ${key}`).toBeDefined();
       expect(legalDocs.find((d) => d.slug === slug)?.version, slug).toBe(version);
     }
+  });
+});
+
+describe("documents a contributor accepts (D-173)", () => {
+  it("are the same list, in the same order, as the API requires", async () => {
+    const { requiredConsents } = await import("@/lib/onboarding");
+    const m = /ContributorRequired = \[\]string\{([^}]*)\}/.exec(goSource);
+    expect(m).not.toBeNull();
+    const goOrder = m![1].split(",").map((k) => goKeys[k.trim()]);
+    expect(requiredConsents.map((c) => c.slug)).toEqual(goOrder);
   });
 });
 

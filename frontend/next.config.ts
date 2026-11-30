@@ -33,6 +33,10 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async redirects() {
+    // The code of conduct replaced the acceptable use policy (D-173); old links still work.
+    return [{ source: "/legal/acceptable-use", destination: "/legal/code-of-conduct", permanent: true }];
+  },
   async rewrites() {
     return [{ source: "/api/:path*", destination: `${apiOrigin}/:path*` }];
   },
