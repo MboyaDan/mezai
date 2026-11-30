@@ -163,7 +163,14 @@ func cookieNamed(w *httptest.ResponseRecorder, name string) *http.Cookie {
 	return nil
 }
 
-var signUpQuery = "intent=signup&privacy_notice=" + legal.Current[legal.PrivacyNotice] + "&contributor_terms=" + legal.Current[legal.ContributorTerms]
+// signUpQuery accepts every required document at its current version.
+var signUpQuery = func() string {
+	q := "intent=signup"
+	for _, d := range legal.ContributorRequired {
+		q += "&" + d + "=" + legal.Current[d]
+	}
+	return q
+}()
 
 // googleRoundTrip starts at our API, goes through the fake Google and comes
 // back to the callback, as a browser would. It returns the callback answer.
