@@ -8,6 +8,9 @@ export default defineConfig({
   workers: 1,
   retries: 0,
   timeout: 120_000,
+  // Staging runs on free tiers: a page can take 5 to 7 seconds after a click
+  // before its data arrives, so checks wait as long as actions do.
+  expect: { timeout: 30_000 },
   reporter: "list",
   use: {
     baseURL: process.env.DEMO_BASE_URL ?? "http://localhost:3000",
