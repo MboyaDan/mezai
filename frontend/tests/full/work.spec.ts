@@ -180,9 +180,9 @@ test("9b: work a project one task at a time; Ops resolves a report", async ({ pa
   // The seed records no consents, so sample contributors are asked to accept
   // the current legal documents first. Wait until the portal has settled on
   // either the dashboard or that prompt: isVisible() does not wait.
-  const review = page.getByRole("heading", { name: "Please review the updated documents" });
+  const review = page.getByRole("heading", { name: "Please review these documents" });
   await expect(
-    page.getByRole("heading", { name: /^(Welcome, |Please review the updated documents)/ }),
+    page.getByRole("heading", { name: /^(Welcome, |Please review these documents)/ }),
   ).toBeVisible();
   if (await review.isVisible()) {
     for (const box of await page.getByRole("checkbox", { name: /I have read and accept/ }).all())

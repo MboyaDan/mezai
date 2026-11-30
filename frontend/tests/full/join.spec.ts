@@ -110,6 +110,8 @@ test("AC-04: sign up, consent, profile, qualify, approval", async ({ page }) => 
   await expect(page.getByText(/accept the privacy notice to continue/i)).toBeVisible();
   await page.getByLabel(/accept the privacy notice/i).check();
   await page.getByLabel(/accept the contributor terms/i).check();
+  await page.getByLabel(/accept the code of conduct/i).check();
+  await page.getByLabel(/accept the non-disclosure agreement/i).check();
   await page.getByRole("button", { name: "Create account" }).click();
   await expect(page.getByRole("heading", { name: "Check your email" })).toBeVisible();
 

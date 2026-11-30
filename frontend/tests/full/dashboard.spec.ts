@@ -112,9 +112,9 @@ test("12b: dashboard, earnings and training match the ledger", async ({ page }) 
   // The contributor signs in once (accepting updated documents if asked).
   await signIn(page, who, /\/c$/);
   await expect(
-    page.getByRole("heading", { name: /^(Welcome, |Please review the updated documents)/ }),
+    page.getByRole("heading", { name: /^(Welcome, |Please review these documents)/ }),
   ).toBeVisible();
-  const prompt = page.getByRole("heading", { name: "Please review the updated documents" });
+  const prompt = page.getByRole("heading", { name: "Please review these documents" });
   if (await prompt.isVisible()) {
     for (const box of await page.getByRole("checkbox", { name: /I have read and accept/ }).all())
       await box.check();

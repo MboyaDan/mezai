@@ -50,9 +50,9 @@ async function workAs(browser: Browser, who: string, project: string) {
   const ctx = await browser.newContext({ baseURL: base });
   const page = await ctx.newPage();
   await signIn(page, who, /\/c$/);
-  const prompt = page.getByRole("heading", { name: "Please review the updated documents" });
+  const prompt = page.getByRole("heading", { name: "Please review these documents" });
   await expect(
-    page.getByRole("heading", { name: /^(Welcome, |Please review the updated documents)/ }),
+    page.getByRole("heading", { name: /^(Welcome, |Please review these documents)/ }),
   ).toBeVisible();
   if (await prompt.isVisible()) {
     for (const box of await page.getByRole("checkbox", { name: /I have read and accept/ }).all())

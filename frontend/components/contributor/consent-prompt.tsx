@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/choice";
 import { Alert, Card } from "@/components/ui/display";
 import { ApiError, api, type ContributorProfile } from "@/lib/api/client";
+import { legalDate } from "@/content/legal";
 import { consentPayload, errorMessage, legalFor } from "@/lib/onboarding";
 import { useProfile } from "./portal";
 
@@ -41,11 +42,11 @@ export function ConsentPrompt() {
           id="consent-title"
           className="font-display text-[1.75rem] leading-tight font-medium tracking-[-0.02em]"
         >
-          Please review the updated documents
+          Please review these documents
         </h1>
         <p className="text-fg-muted">
-          We changed the documents below. Read them and accept the new versions to keep using the portal. We
-          record which version you accepted and when.
+          The documents below are new or have changed. Read each one and accept it to keep using the portal.
+          We record which version you accepted and when.
         </p>
       </div>
       {error && <Alert tone="danger" title={errorMessage(error)} />}
@@ -63,7 +64,9 @@ export function ConsentPrompt() {
                   <Link href={`/legal/${doc.slug}`} target="_blank" className="underline underline-offset-2">
                     {doc.short.toLowerCase()}
                   </Link>{" "}
-                  <span className="font-mono text-xs text-fg-muted">v{doc.version}</span>
+                  <span className="font-mono text-xs text-fg-muted">
+                    v{doc.version} · updated {legalDate(doc.updated)}
+                  </span>
                 </>
               }
             />

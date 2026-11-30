@@ -14,7 +14,8 @@ const pages: Array<{ path: string; h1: RegExp }> = [
   { path: "/legal/privacy", h1: /Privacy notice/ },
   { path: "/legal/terms", h1: /Terms of use/ },
   { path: "/legal/contributor-terms", h1: /Contributor terms/ },
-  { path: "/legal/acceptable-use", h1: /Acceptable use/ },
+  { path: "/legal/code-of-conduct", h1: /Code of conduct/ },
+  { path: "/legal/contributor-nda", h1: /non-disclosure agreement/i },
   { path: "/legal/cookies", h1: /Cookie notice/ },
   { path: "/this-page-does-not-exist", h1: /Nothing lines up here/ },
 ];
@@ -83,4 +84,10 @@ test("case studies: unpublished slugs are 404 and the nav does not link them", a
 test("home links to the security section on /quality", async ({ page }) => {
   await page.goto("/quality#security");
   await expect(page.getByRole("heading", { level: 2, name: "How we handle your data" })).toBeInViewport();
+});
+
+test("the old acceptable use address opens the code of conduct (D-173)", async ({ page }) => {
+  await page.goto("/legal/acceptable-use");
+  await expect(page).toHaveURL(/\/legal\/code-of-conduct$/);
+  await expect(page.getByRole("heading", { level: 1, name: /Code of conduct/ })).toBeVisible();
 });
